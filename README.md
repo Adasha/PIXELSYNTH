@@ -5,7 +5,7 @@ A browser-based synthesizer for turning images into sound, created by [Olivia Ja
 - Original project: [ojack/PIXELSYNTH](https://github.com/ojack/PIXELSYNTH)
 - Original site: [ojack.xyz/PIXELSYNTH](https://ojack.xyz/PIXELSYNTH/)
 
-This fork adds a built-in recorder so that workshop participants can save what they make.
+This fork adds a built-in recorder so that users can save what they make.
 
 **Live version:** [adasha.github.io/PIXELSYNTH](https://adasha.github.io/PIXELSYNTH/)
 
