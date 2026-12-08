@@ -1,6 +1,6 @@
 /*
  * Recorder added for workshop use: records the synth output as a lossless WAV.
- * Press ● REC (top right), play, then ■ STOP to download.
+ * Press REC (bottom centre), play, then STOP to download.
  */
 (() => {
   if (window.__waRec) return console.log('[rec] already installed');
@@ -54,14 +54,14 @@
   }
 
   function toggle() {
-    if (!taps.size) return setStatus('no audio yet – click into the synth first');
+    if (!taps.size) return setStatus('no audio yet - click into the synth first');
     if (!recording) {
       chunks = []; recording = true;
-      btn.textContent = '■ STOP'; btn.style.background = '#c00';
-      setStatus('recording…');
+      btn.textContent = '\u25A0 STOP'; btn.style.background = '#f06';
+      setStatus('recording\u2026');
     } else {
       recording = false;
-      btn.textContent = '● REC'; btn.style.background = '#222';
+      btn.textContent = '\u25CF REC'; btn.style.background = '#333';
       const blob = encodeWav(chunks, sampleRate);
       const secs = (chunks.length * 4096 / sampleRate).toFixed(1);
       const a = Object.assign(document.createElement('a'), {
@@ -75,11 +75,14 @@
 
   // Minimal floating UI
   ui = document.createElement('div');
-  ui.style.cssText = 'position:fixed;top:8px;right:8px;z-index:2147483647;font:12px monospace;color:#fff;background:rgba(0,0,0,.7);padding:6px;border-radius:4px;display:flex;gap:6px;align-items:center';
+  ui.style.cssText = 'position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:2147483647;font:14px "Courier New",Courier,monospace;color:#fff;background:rgba(0,0,0,.9);border:3px solid #444;padding:6px 10px;display:flex;gap:10px;align-items:center';
   const btn = document.createElement('button');
-  btn.textContent = '● REC';
-  btn.style.cssText = 'font:inherit;color:#fff;background:#222;border:1px solid #fff;padding:3px 8px;cursor:pointer';
+  btn.textContent = '\u25CF REC';
+  btn.style.cssText = 'font:inherit;color:#fff;background:#333;border:0;padding:4px 10px;cursor:pointer';
   btn.onclick = (e) => { e.stopPropagation(); toggle(); };
+  // Never take keyboard focus, so the page's space-bar play/stop can't also press this button
+  btn.tabIndex = -1;
+  btn.onmousedown = (e) => e.preventDefault();
   const status = document.createElement('span');
   function setStatus(t) { status.textContent = t; }
   ui.append(btn, status);
@@ -87,5 +90,5 @@
   setStatus('click the screen to start');
 
   window.__waRec = { toggle };
-  console.log('[rec] installed – now click the landing screen to start the synth');
+  console.log('[rec] installed - now click the landing screen to start the synth');
 })();

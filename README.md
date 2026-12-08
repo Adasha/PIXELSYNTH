@@ -12,7 +12,7 @@ This fork adds a built-in recorder so that workshop participants can save what t
 ## Recording your sound
 
 1. Open the live version and click the screen to start the synth.
-2. Press **● REC** in the top-right corner.
+2. Press **● REC** at the bottom of the screen.
 3. Play.
 4. Press **■ STOP**. A `.wav` file downloads to your Downloads folder.
 
